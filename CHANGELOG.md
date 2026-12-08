@@ -2,6 +2,15 @@
 
 All notable changes to **buckshot-roulette-ai** are documented in this file.
 
+## [0.2.1] - 2026-12-09
+
+### Added
+- **Out-of-the-Box Standalone Windows `.exe`**: Added automated PyInstaller single-file packaging (`BuckshotRouletteAI-<ver>-windows-x64.exe`) with zero Python prerequisite, custom multi-size app icon (`docs/assets/app.ico`), persistent `%LOCALAPPDATA%\BuckshotRouletteAI\bridge\telemetry_tree.gd` extraction for Steam Launch Options, and `--selftest` CI verification.
+- **VAC / Anti-Cheat & Liability Disclaimers**: Added prominent bilingual VAC / anti-cheat warnings and "AS IS" risk disclaimers in `README.md`, `README.zh-CN.md`, and `RELEASE_NOTES.md`.
+
+### Changed
+- Removed redundant `.bat` launcher wrappers and cleaned unused imports / dead code across `engine/`, `ui/`, and `tests/`.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

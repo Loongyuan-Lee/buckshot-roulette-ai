@@ -26,6 +26,12 @@
 > - 本仓库**不包含任何原版游戏素材**，运行过程中**不修改 `Buckshot Roulette.exe` 任何字节**（不打补丁、不注入进程内存、不篡改血量或随机数）。
 > - 本项目严格限定用于**单人模式**的博弈论、贝叶斯概率推演与游戏 AI 决策学习研究；检测到**多人联机房间（`MP_*` 场景）**时，状态遥测与自动托管均会自动静默暂停。
 
+> [!CAUTION]
+> **VAC / 反作弊风险与免责警告（风险自担）**
+>
+> - **严禁用于多人联机，严禁与受反作弊保护的游戏同时运行**：尽管《恶魔轮盘》本体未接入 VAC 且本工具不修改游戏文件、不注入进程内存，但本程序使用了 Windows 全局热键（`RegisterHotKey`）与窗口嵌入 API（`SetParent`），在后台驻留时可能触发第三方反作弊系统（**VAC、Easy Anti-Cheat / EAC、BattlEye、Riot Vanguard** 等）的启发式误报。启动任何联网竞技或带反作弊的游戏前，**请务必彻底关闭本工具**。
+> - **免责声明**：本软件按「**现状（AS IS）**」提供，仅作单人模式下的算法学习与博弈论研究用途。**使用本工具产生的一切后果均由使用者自行承担**，作者与贡献者不对任何账号异常、VAC / 反作弊封禁、存档损坏或其他直接/间接损失承担任何责任。
+
 ---
 
 ## 实机效果预览
@@ -98,16 +104,18 @@ flowchart LR
 ## 快速上手
 
 ### 环境要求
-- **系统**：Windows 10 / 11
-- **Python**：3.10 及以上（纯标准库，**无需安装任何第三方依赖**）
+- **系统**：Windows 10 / 11（64 位）
 - **游戏**：Steam 正版《恶魔轮盘》（`v2.2.x` / Godot 4.1.1）
+- **Python**：使用 Release 单文件 `.exe` 时**无需安装 Python**（源码运行需 Python 3.10+，纯标准库零依赖）
 
-### 方式一：直接下载 Release 压缩包（推荐）
-1. 前往 [GitHub Releases](https://github.com/Loongyuan-Lee/buckshot-roulette-ai/releases) 下载 `buckshot-roulette-ai-v0.2.0-windows.zip` 并解压。
-2. 在解压目录运行 `python main.py`（或无控制台窗口运行 `pythonw main.py`）。
-3. 在启动浮窗选择 **融合视窗** 或 **独立浮窗**，点击 **`▶ 启动游戏`** 即可自动定位 Steam 路径并直连。
+### 方式一：下载开箱即用 Windows `.exe`（推荐，零门槛）
+1. 前往 [GitHub Releases](https://github.com/Loongyuan-Lee/buckshot-roulette-ai/releases) 直接下载 **`BuckshotRouletteAI-v0.2.1-windows-x64.exe`**（**免装 Python、免解压、双击即用**）。
+2. 双击运行 → 在居中浮窗选择 **融合视窗** 或 **独立浮窗** → 点击 **`▶ 启动游戏`** 即可自动定位 Steam 路径并直连（桥接脚本会自动持久化释放到 `%LOCALAPPDATA%\BuckshotRouletteAI\bridge\`）。
 
-### 方式二：源码运行
+> [!NOTE]
+> 由于开源单文件 `.exe` 由 GitHub Actions 自动构建且未购买商业代码签名证书，首次双击时 Windows Defender / SmartScreen 可能弹出提示（点击「更多信息 → 仍要运行」即可）。你也可以在 [.github/workflows/release.yml](.github/workflows/release.yml) 透明审查构建流程，或直接通过下方源码方式运行。
+
+### 方式二：源码运行（Python 3.10+，零第三方依赖）
 ```powershell
 git clone https://github.com/Loongyuan-Lee/buckshot-roulette-ai.git
 cd buckshot-roulette-ai
@@ -156,7 +164,7 @@ python main.py
 │   └── build_release.py         # Release 压缩包一键打包脚本
 ├── docs/assets/                 # README 封面图与实机预览截图
 ├── tests/
-│   └── test_engine.py           # 22 项自动化单元测试
+│   └── test_engine.py           # 23 项自动化单元测试
 └── .github/workflows/           # GitHub Actions CI 与 Tag 自动发布工作流
 ```
 
@@ -165,11 +173,12 @@ python main.py
 ## 开发测试与打包
 
 ```powershell
-# 运行全部 22 项自动化测试
+# 运行全部 23 项自动化测试
 python -m unittest tests/test_engine.py -v
 
-# 本地打包 Windows Release 压缩包（输出到 dist/）
-python scripts/build_release.py --version v0.2.0
+# 本地打包 Windows 单文件 .exe + 源码压缩包（输出到 dist/，需安装 PyInstaller）
+pip install pyinstaller
+python scripts/build_release.py --version v0.2.1 --exe
 ```
 
 ---

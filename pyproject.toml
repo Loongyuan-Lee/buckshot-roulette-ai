@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "buckshot-roulette-ai"
-version = "0.2.0"
+version = "0.2.1"
 description = "Expectimax AI solver, Bayesian probability coach & zero-patch Godot 4 single-player live HUD/autopilot for Buckshot Roulette."
 readme = "README.md"
 license = { file = "LICENSE" }

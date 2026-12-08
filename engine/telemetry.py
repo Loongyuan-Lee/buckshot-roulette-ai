@@ -117,8 +117,63 @@ def find_buckshot_exe() -> Optional[str]:
     return None
 
 
+def _persistent_bridge_dir() -> str:
+    """Return a stable, writable directory for extracted bridge scripts when frozen."""
+    local_app = os.environ.get("LOCALAPPDATA")
+    if local_app:
+        return os.path.join(local_app, "BuckshotRouletteAI", "bridge")
+    return os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "bridge")
+
+
+def get_app_icon_path() -> Optional[str]:
+    """Return path to `docs/assets/app.ico` in source or frozen PyInstaller bundles."""
+    candidates: List[str] = []
+    if getattr(sys, "frozen", False):
+        meipass = getattr(sys, "_MEIPASS", "")
+        if meipass:
+            candidates.append(os.path.join(meipass, "docs", "assets", "app.ico"))
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "docs", "assets", "app.ico"))
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    candidates.append(os.path.join(base_dir, "docs", "assets", "app.ico"))
+    for p in candidates:
+        if os.path.isfile(p):
+            return p
+    return None
+
+
 def get_bridge_script_path() -> str:
-    """Return absolute path to `bridge/telemetry_tree.gd`."""
+    """Return an absolute, persistent path to `bridge/telemetry_tree.gd`.
+
+    Supports source checkouts, portable builds, and single-file PyInstaller `.exe`
+    (auto-syncs bundled script to `%LOCALAPPDATA%/BuckshotRouletteAI/bridge/telemetry_tree.gd`
+    so Godot & Steam Launch Options keep a valid non-temporary path across restarts).
+    """
+    if getattr(sys, "frozen", False):
+        exe_side = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "bridge", "telemetry_tree.gd")
+        if os.path.isfile(exe_side):
+            return exe_side
+        meipass = getattr(sys, "_MEIPASS", "")
+        bundled = os.path.join(meipass, "bridge", "telemetry_tree.gd") if meipass else ""
+        if bundled and os.path.isfile(bundled):
+            target_dir = _persistent_bridge_dir()
+            target = os.path.join(target_dir, "telemetry_tree.gd")
+            try:
+                os.makedirs(target_dir, exist_ok=True)
+                with open(bundled, "rb") as src_f:
+                    data = src_f.read()
+                need_write = True
+                if os.path.isfile(target):
+                    try:
+                        with open(target, "rb") as dst_f:
+                            need_write = dst_f.read() != data
+                    except OSError:
+                        need_write = True
+                if need_write:
+                    with open(target, "wb") as dst_f:
+                        dst_f.write(data)
+                return target
+            except OSError:
+                return bundled
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     return os.path.join(base_dir, "bridge", "telemetry_tree.gd")
 

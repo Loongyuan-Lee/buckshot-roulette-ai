@@ -26,6 +26,12 @@
 > - This repository contains **zero game assets** and modifies **zero bytes** of `Buckshot Roulette.exe` (no binary patching, no memory injection, no HP/RNG tampering).
 > - Designed strictly for **Single-Player** probability study, game-theory benchmarking, and AI decision coaching. Whenever a **Multiplayer (`MP_*`)** scene is detected, both telemetry and autopilot pause automatically.
 
+> [!CAUTION]
+> **VAC / Anti-Cheat Warning & Disclaimer (Use at Your Own Risk)**
+>
+> - **Never use in Multiplayer & Never run alongside Anti-Cheat games**: While *Buckshot Roulette* does not use VAC and this project performs zero memory injection or binary patching, global Win32 hotkeys (`RegisterHotKey`) and window-docking APIs (`SetParent`) may be heuristically flagged by third-party anti-cheat systems (**VAC, Easy Anti-Cheat / EAC, BattlEye, Riot Vanguard**, etc.). Always **close this tool completely** before launching any multiplayer or anti-cheat protected game.
+> - **No Warranty / Zero Liability**: This software is provided **"AS IS"** for educational and single-player AI research purposes only. **All usage is strictly at your own risk** — the author and contributors accept **zero responsibility** for any VAC/anti-cheat flags, account bans, save corruption, or any other direct or indirect damages.
+
 ---
 
 ## Preview
@@ -97,16 +103,18 @@ Paired-seed 100-round Monte Carlo evaluation (`engine/simulator.py`) under **str
 ## Quick Start
 
 ### Requirements
-- **OS**: Windows 10 / 11
-- **Python**: 3.10+ (standard library only — **zero `pip install` needed**)
+- **OS**: Windows 10 / 11 (x64)
 - **Game**: Legitimate Steam installation of *Buckshot Roulette* (`v2.2.x`, Godot 4.1.1)
+- **Python**: **Not required** if using the standalone `.exe` release (Python 3.10+ stdlib-only if running from source)
 
-### Option 1: Download Pre-Packaged Release (Recommended)
-1. Grab the latest `buckshot-roulette-ai-v0.2.0-windows.zip` from [GitHub Releases](https://github.com/Loongyuan-Lee/buckshot-roulette-ai/releases).
-2. Extract anywhere and run `python main.py` (or `pythonw main.py` for no console window).
-3. Choose **Unified View** or **Floating HUD**, then click **▶ Launch Game** (Steam install path is auto-detected).
+### Option 1: Standalone Windows `.exe` — Out of the Box (Recommended)
+1. Download **`BuckshotRouletteAI-v0.2.1-windows-x64.exe`** from [GitHub Releases](https://github.com/Loongyuan-Lee/buckshot-roulette-ai/releases) (**no Python, no installation, no unzip needed**).
+2. Double-click the `.exe` → choose **Unified View** or **Floating HUD** → click **▶ Launch Game** (Steam path is auto-detected, and the Godot bridge script is automatically synced to `%LOCALAPPDATA%\BuckshotRouletteAI\bridge\`).
 
-### Option 2: Run From Source
+> [!NOTE]
+> Because this open-source `.exe` is built automatically by GitHub Actions without a commercial code-signing certificate, Windows SmartScreen may show a first-run prompt (*"More info → Run anyway"*). You can also audit the build workflow in [.github/workflows/release.yml](.github/workflows/release.yml) or run directly from source below.
+
+### Option 2: Run From Source (Python 3.10+, Zero Dependencies)
 ```powershell
 git clone https://github.com/Loongyuan-Lee/buckshot-roulette-ai.git
 cd buckshot-roulette-ai
@@ -155,7 +163,7 @@ Paste it into **Steam → Right-click Buckshot Roulette → Properties → Gener
 │   └── build_release.py         # Release zip packager
 ├── docs/assets/                 # README banner & live preview screenshots
 ├── tests/
-│   └── test_engine.py           # 22 unit, solver, telemetry, HUD & benchmark tests
+│   └── test_engine.py           # 23 unit, solver, telemetry, HUD & benchmark tests
 └── .github/workflows/           # Automated CI & tag-triggered GitHub Releases
 ```
 
@@ -164,11 +172,12 @@ Paste it into **Steam → Right-click Buckshot Roulette → Properties → Gener
 ## Development & Testing
 
 ```powershell
-# Run full automated test suite (22 tests)
+# Run full automated test suite (23 tests)
 python -m unittest tests/test_engine.py -v
 
-# Build a local Windows release zip archive under dist/
-python scripts/build_release.py --version v0.2.0
+# Build standalone Windows .exe + source archive under dist/ (requires PyInstaller)
+pip install pyinstaller
+python scripts/build_release.py --version v0.2.1 --exe
 ```
 
 ---

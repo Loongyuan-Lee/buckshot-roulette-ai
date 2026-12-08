@@ -513,6 +513,39 @@ class TestLiveTelemetrySync(unittest.TestCase):
         self.assertIsNotNone(exe)
         self.assertTrue(os.path.isfile(exe))
 
+    def test_frozen_bridge_extraction_and_icon(self) -> None:
+        import os
+        import shutil
+        import sys
+        import tempfile
+        from unittest import mock
+
+        from engine.telemetry import get_app_icon_path, get_bridge_script_path
+
+        self.assertIsNotNone(get_app_icon_path())
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle_dir = os.path.join(tmp, "meipass")
+            local_app = os.path.join(tmp, "localapp")
+            fake_exe = os.path.join(tmp, "portable", "BuckshotRouletteAI.exe")
+            os.makedirs(os.path.join(bundle_dir, "bridge"), exist_ok=True)
+            os.makedirs(os.path.join(bundle_dir, "docs", "assets"), exist_ok=True)
+            os.makedirs(os.path.dirname(fake_exe), exist_ok=True)
+            shutil.copy2(get_bridge_script_path(), os.path.join(bundle_dir, "bridge", "telemetry_tree.gd"))
+            shutil.copy2(get_app_icon_path(), os.path.join(bundle_dir, "docs", "assets", "app.ico"))
+
+            with (
+                mock.patch.object(sys, "frozen", True, create=True),
+                mock.patch.object(sys, "_MEIPASS", bundle_dir, create=True),
+                mock.patch.object(sys, "executable", fake_exe),
+                mock.patch.dict(os.environ, {"LOCALAPPDATA": local_app}, clear=False),
+            ):
+                extracted = get_bridge_script_path()
+                self.assertTrue(os.path.isfile(extracted))
+                self.assertTrue(os.path.abspath(extracted).startswith(os.path.abspath(local_app)))
+                ico = get_app_icon_path()
+                self.assertIsNotNone(ico)
+                self.assertTrue(os.path.abspath(ico).startswith(os.path.abspath(bundle_dir)))
+
 
 class TestBenchmarkDominance(unittest.TestCase):
     def test_optimal_beats_baseline_in_simulation(self) -> None:

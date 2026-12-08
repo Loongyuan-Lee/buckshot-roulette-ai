@@ -1,17 +1,21 @@
-## Buckshot Roulette AI `v0.2.0`
+## Buckshot Roulette AI `v0.2.1`
 
-> **Notice / 使用须知**: Please ensure you have purchased a legitimate copy of **Buckshot Roulette** on Steam. This project is a strictly single-player, zero-patch research & AI decision companion (auto-paused in multiplayer).
-> 请确认你已经通过正规渠道（Steam）购买了《恶魔轮盘》游戏本体。本项目仅面向单人模式用于博弈论与概率决策研究，不修改游戏本体文件，多人联机房间自动静默。
+> **Legitimate Ownership Notice / 正版确认**
+> Please ensure you have purchased a legitimate copy of **Buckshot Roulette** through Steam. This tool contains zero game assets, modifies zero bytes of `Buckshot Roulette.exe`, and auto-pauses in multiplayer.
+> 请确认你已经通过正规渠道（Steam）购买了《恶魔轮盘》游戏本体。本工具不含任何游戏素材、不修改游戏文件，且多人联机房间自动静默。
 
-### Highlights / 核心亮点
+> **VAC / Anti-Cheat & Disclaimer / 反作弊与免责警告**
+> **NEVER** use in Multiplayer and **NEVER** keep running alongside VAC / EAC / BattlEye / Vanguard-protected games — close this app completely before launching any online competitive title. Provided **"AS IS"** for single-player AI/probability research only; **all usage is strictly at your own risk** with zero liability to the author.
+> **严禁用于多人联机，严禁与带 VAC / EAC / BattlEye / Vanguard 等反作弊的游戏同时运行**（启动其他联网游戏前请彻底关闭本程序）。本工具仅供单人模式研究学习，按「现状」提供，**一切使用风险与后果均由使用者自行承担**。
 
-- **Unified View & Floating HUD (`融合视窗 / 独立浮窗`)**: Centered dark launcher modal on startup with instant live switching; Unified View embeds borderless 16:9 Buckshot Roulette seamlessly beside the AI HUD (`F11` fullscreen, synchronized exit).
-- **Zero-Patch Godot 4.1.1 Bridge**: Connects via native `--script` over localhost UDP (`127.0.0.1:19876/19877`) — 0 bytes of `Buckshot Roulette.exe` modified, zero OCR, zero manual entry.
-- **Expectimax Solver & Bilingual Coach (`ZH / EN`)**: Switch live between **Deductive (`推理模式`)** and **GOD Mode (`GOD模式`)** with real-time Bayesian probability breakdowns, 3-column zero-overlap win-rate rankings, live round (`1/3 ~ 3/3`), and cash tracking.
-- **Full-Lifecycle Single-Player Autopilot (`F10`)**: Seamless handoff at any screen — splash, main menu, bathroom/pills, waiver signing (`AI`), item grab & grid placement, optimal combat combos, and victory/retry.
+### Downloads / 下载说明
 
-### Quick Start / 快速运行
+- **`BuckshotRouletteAI-v0.2.1-windows-x64.exe`** *(Recommended / 推荐)* — **Out-of-the-box standalone Windows executable** (no Python, no unzip needed; double-click and play).
+  - *Note*: Unsigned open-source GitHub Actions build — if Windows SmartScreen prompts on first run, click **More info → Run anyway** (首次运行如遇 SmartScreen 拦截提示，点「更多信息 → 仍要运行」即可).
+- **`buckshot-roulette-ai-v0.2.1-windows.zip`** — Lightweight source package for Python 3.10+ users (`python main.py`).
 
-1. Download and unzip `buckshot-roulette-ai-v0.2.0-windows.zip` (requires Windows + Python 3.10+, zero third-party packages).
-2. Run `python main.py` (or `pythonw main.py` to launch without a console window).
-3. Pick **Unified View** or **Floating HUD**, click **▶ Launch Game**, and press **`F10`** anytime to toggle autopilot.
+### What's New in `v0.2.1` / 更新内容
+
+- **Standalone Out-of-the-Box `.exe`**: Automated PyInstaller packaging in GitHub Actions with custom multi-size icon (`docs/assets/app.ico`), persistent `%LOCALAPPDATA%\BuckshotRouletteAI\bridge\telemetry_tree.gd` extraction (so Steam Launch Options remain permanently valid across restarts), and automated `--selftest` verification on every release build.
+- **VAC / Anti-Cheat & Full Liability Disclaimers**: Added prominent bilingual safety & legal disclaimers across READMEs and Release Notes.
+- **Full `v0.2.x` Feature Set**: Unified View (`融合视窗`) & Floating HUD (`独立浮窗`), bilingual `ZH / EN` Expectimax solver & Bayesian coach (`推理模式` / `GOD模式`), Win32 DWM dark titlebar, `1/3 ~ 3/3` round progress, live cash, and `F10` full-lifecycle single-player autopilot.

@@ -4,7 +4,7 @@ Key improvements in v0.2:
 - Centered dark Launcher Modal to choose `融合视窗 (Unified View)` or `独立浮窗 (Floating HUD)`
 - Win32 DWM dark titlebar locked in both focused and unfocused states (no glaring white bar)
 - Zero-overlap 3-column ranking grid + generous Canvas spacing + stable non-jumping card heights
-- Real-time Round/Stage/Turn counter & live Cash / Session Peak tracker
+- Real-time Round/Stage progress (`1/3 ~ 3/3`) & live Cash tracker
 - Renamed modes: `推理模式 (Deductive)` & `GOD模式 (GOD Mode)` + live `ZH / EN` switcher
 - Full-lifecycle AFK Autopilot (splash -> menu -> bathroom -> waiver -> items -> combat -> ending)
 """
@@ -42,6 +42,7 @@ from engine.telemetry import (
     TelemetryBridgeClient,
     TelemetrySnapshot,
     action_to_bridge_command,
+    get_app_icon_path,
     get_steam_launch_option_str,
     launch_game_with_bridge,
 )
@@ -111,6 +112,15 @@ def _kind_colors(kind: str) -> Tuple[str, str]:
     }.get(kind, (BG_INNER, FG_SUB))
 
 
+def _apply_window_icon(win: tk.Tk) -> None:
+    ico = get_app_icon_path()
+    if ico:
+        try:
+            win.iconbitmap(default=ico)
+        except Exception:
+            pass
+
+
 # ---------- Centered Elegant Launch Mode Selector ----------
 
 
@@ -125,6 +135,7 @@ def show_launcher_dialog(initial_lang: str = LANG_ZH) -> Optional[Tuple[str, str
     dlg = tk.Tk()
     dlg.configure(bg=BG_ROOT)
     dlg.resizable(False, False)
+    _apply_window_icon(dlg)
 
     def _select(mode: str) -> None:
         choice["mode"] = mode
@@ -273,6 +284,7 @@ class BuckshotHUDApp:
         self.view_mode: str = view_mode if view_mode in ("unified", "floating") else "floating"
         self.lang: str = lang if lang in (LANG_ZH, LANG_EN) else LANG_ZH
         self.root.configure(bg=BG_ROOT)
+        _apply_window_icon(self.root)
 
         # Core telemetry & solver state
         self.state: Optional[GameState] = None

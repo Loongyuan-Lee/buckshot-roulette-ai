@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buckshot-roulette-ai"
+version = "0.2.0"
+description = "Expectimax AI solver, Bayesian probability coach & zero-patch Godot 4 single-player live HUD/autopilot for Buckshot Roulette."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Loongyuan-Lee" }
+]
+keywords = [
+    "buckshot-roulette",
+    "expectimax",
+    "game-ai",
+    "bayesian",
+    "godot4",
+    "autopilot",
+    "overlay",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Loongyuan-Lee/buckshot-roulette-ai"
+Repository = "https://github.com/Loongyuan-Lee/buckshot-roulette-ai"
+Issues = "https://github.com/Loongyuan-Lee/buckshot-roulette-ai/issues"
+
+[project.scripts]
+buckshot-ai = "ui.overlay:launch_overlay"
+
+[tool.setuptools.packages.find]
+include = ["engine*", "ui*"]
